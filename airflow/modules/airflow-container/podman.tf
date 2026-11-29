@@ -32,6 +32,7 @@ resource "podman_container" "airflow" {
     AIRFLOW__TRACES__OTEL_ON                               = var.airflow_traces_otel
     AIRFLOW__TRACES__OTEL_HOST                             = var.airflow_traces_otel_host
     AIRFLOW__TRACES__OTEL_PORT                             = var.airflow_traces_otel_port
+    AIRFLOW__LOGGING__LOGGING_LEVEL                        = "WARNING"
   }
 
   secret_env = {

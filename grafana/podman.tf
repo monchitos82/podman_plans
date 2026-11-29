@@ -24,7 +24,12 @@ resource "podman_container" "grafana" {
       GF_FEATURE_TOGGLES_ENABLE              = "jaegerEnableGrpcEndpoint"
     } : {},
     {
-      # use for all other variables
+      GF_ANALYTICS_ENABLED                  = false
+      GF_ANALYTICS_REPORTING_ENABLED        = false
+      GF_ANALYTICS_CHECK_FOR_UPDATES        = false
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES = false
+      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED   = false
+      GF_LOG_LEVEL                          = "warn"
     }
   )
 
