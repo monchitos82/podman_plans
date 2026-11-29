@@ -25,13 +25,13 @@ resource "podman_container" "influxdb" {
     {
       target  = "/var/lib/influxdb2"
       source  = "${var.volume_base_path}/influx-data/_data"
-      options = ["Z"]
+      options = ["z", "U"]
       type    = "bind"
     },
     {
       target  = "/etc/influxdb2"
       source  = "${var.volume_base_path}/influx-config/_data"
-      options = ["Z"]
+      options = ["z", "U"]
       type    = "bind"
     }
   ]
