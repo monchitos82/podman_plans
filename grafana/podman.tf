@@ -32,6 +32,7 @@ resource "podman_container" "grafana" {
       GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED = true
       GF_SECURITY_DISABLE_GRAVATAR             = true
       GF_LOG_LEVEL                             = "warn"
+      GF_LOG_FILTERS                           = "search-manifest-watcher:error"
     }
   )
 
