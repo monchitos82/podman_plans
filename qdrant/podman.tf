@@ -10,6 +10,10 @@ resource "podman_container" "qdrant" {
     }
   ]
 
+  env = {
+    QDRANT__TELEMETRY_DISABLED = true
+  }
+
   mounts = [
     {
       target      = "/qdrant/storage"
