@@ -17,7 +17,12 @@ resource "podman_container" "kibana" {
     TELEMETRY_ENABLED                  = false
     TELEMETRY_OPTIN                    = false
     TELEMETRY_ALLOWCHANGINGOPTINSTATUS = false
-
+    LOGGING_LOGGERS                    = jsonencode([
+      {
+        name  = "plugins.fleet"
+        level = "error"
+      }
+    ])
   }
 
   secret_env = {
