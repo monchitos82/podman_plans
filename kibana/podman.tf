@@ -12,8 +12,12 @@ resource "podman_container" "kibana" {
   ]
 
   env = {
-    "ELASTICSEARCH_HOSTS" = join(",", var.elasticsearch_hosts)
-    "LOGGING_ROOT_LEVEL"  = "warn" 
+    ELASTICSEARCH_HOSTS                = join(",", var.elasticsearch_hosts)
+    LOGGING_ROOT_LEVEL                 = "warn"
+    TELEMETRY_ENABLED                  = false
+    TELEMETRY_OPTIN                    = false
+    TELEMETRY_ALLOWCHANGINGOPTINSTATUS = false
+
   }
 
   secret_env = {

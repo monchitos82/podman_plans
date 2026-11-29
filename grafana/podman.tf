@@ -24,12 +24,14 @@ resource "podman_container" "grafana" {
       GF_FEATURE_TOGGLES_ENABLE              = "jaegerEnableGrpcEndpoint"
     } : {},
     {
-      GF_ANALYTICS_ENABLED                  = false
-      GF_ANALYTICS_REPORTING_ENABLED        = false
-      GF_ANALYTICS_CHECK_FOR_UPDATES        = false
-      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES = false
-      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED   = false
-      GF_LOG_LEVEL                          = "warn"
+      GF_ANALYTICS_ENABLED                     = false
+      GF_ANALYTICS_REPORTING_ENABLED           = false
+      GF_ANALYTICS_CHECK_FOR_UPDATES           = false
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES    = false
+      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED      = false
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED = true
+      GF_SECURITY_DISABLE_GRAVATAR             = true
+      GF_LOG_LEVEL                             = "warn"
     }
   )
 
