@@ -33,14 +33,20 @@ resource "podman_container" "kafka" {
     {
       target      = "/var/lib/kafka/data"
       source      = "${var.volume_base_path}/kafka-data/_data"
-      options     = ["Z"]
+      options     = ["z", "U"]
       type        = "bind"
     },
     {
       target      = "/etc/kafka/secrets"
       source      = "${var.volume_base_path}/kafka-secrets/_data"
-      options     = ["Z"]
+      options     = ["z", "U"]
       type        = "bind"
+    },
+    {
+       target     = "/mnt/shared/config"
+       source     = "${var.volume_base_path}/kafka-shared/_data"
+       options    = ["z", "U"]
+       type       = "bind"
     }
   ]
 }
