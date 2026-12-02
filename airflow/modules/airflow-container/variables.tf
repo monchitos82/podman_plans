@@ -148,7 +148,7 @@ variable "airflow_metrics_otel_host" {
 variable "airflow_metrics_otel_port" {
   description = "Airflow metrics OTEL port"
   type        = number
-  default     = 4318
+  default     = 4317
 }
 
 variable "airflow_traces_otel" {
@@ -166,7 +166,7 @@ variable "airflow_traces_otel_host" {
 variable "airflow_traces_otel_port" {
   description = "Airflow traces OTEL port"
   type        = number
-  default     = 4318
+  default     = 4317
 }
 
 variable "volume_base_path" {
