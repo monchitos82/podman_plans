@@ -18,7 +18,7 @@ resource "podman_container" "qdrant" {
     {
       target      = "/qdrant/storage"
       source      = "${var.volume_base_path}/qdrant-data/_data"
-      options     = ["Z"]
+      options     = ["z", "U"]
       type        = "bind"
     }
   ]

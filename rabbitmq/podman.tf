@@ -12,7 +12,7 @@ resource "podman_container" "rabbitmq" {
     {
       target  = "/var/lib/rabbitmq"
       source  = "${var.volume_base_path}/rabbitmq-data/_data"
-      options = ["Z"]
+      options = ["z", "U"]
       type    = "bind"
     }
   ]

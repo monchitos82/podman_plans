@@ -16,7 +16,7 @@ resource "podman_container" "valkey" {
     {
       target  = "/data"
       source  = "${var.volume_base_path}/valkey-data/_data"
-      options = ["Z"]
+      options = ["z", "U"]
       type    = "bind"
     }
   ]

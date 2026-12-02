@@ -36,7 +36,7 @@ resource "podman_container" "open-webui" {
     {
       target  = "/app/backend/data"
       source  = "${var.volume_base_path}/openwebui-data/_data"
-      options = ["Z"]
+      options = ["z", "U"]
       type    = "bind"
     }
   ]
