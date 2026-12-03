@@ -12,6 +12,12 @@ variable "mongodb_ports" {
   }
 }
 
+variable "mongodb_mute_logging" {
+  description = "Mute logging to syslog"
+  type        = bool
+  default     = true
+}
+
 variable "mongodb_mounts" {
   description = "Volumes to mount (target, source, options"
   type = list(object({

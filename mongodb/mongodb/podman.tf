@@ -2,6 +2,8 @@ resource "podman_container" "mongodb" {
   container_host = local.container_host
   name           = "mongodb"
   image          = "mongo:latest"
+  command        = var.mongodb_mute_logging ? ["--quiet", "--logpath", "/dev/null"] : []
+
 
   port_mappings = [
     for key, value in var.mongodb_ports:
@@ -10,6 +12,14 @@ resource "podman_container" "mongodb" {
       container_port = tonumber(value)
     }
   ]
+
+  env = {
+    MONGO_INITDB_ROOT_USERNAME = "admin"
+  }
+
+  secret_env = {
+    MONGO_INITDB_ROOT_PASSWORD = "mongodb_admin_password"
+  }
 
   mounts = [
     for mount in var.mongodb_mounts:
