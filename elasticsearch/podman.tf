@@ -4,10 +4,10 @@ resource "podman_container" "elasticsearch" {
   image          = "docker.elastic.co/elasticsearch/elasticsearch:9.5.5"
 
   port_mappings = [
-    for port in var.elastic_ports:
+  for key, value in var.elasticsearch_ports:
     {
-      container_port = port
-      host_port      = port
+      container_port = tonumber(key),
+      host_port      = tonumber(value)
     }
   ]
 
@@ -23,11 +23,12 @@ resource "podman_container" "elasticsearch" {
   }
 
   mounts = [
+    for mount in var.elasticsearch_mounts:
     {
-      target  = "/usr/share/elasticsearch/data"
-      source  = "${var.volume_base_path}/elasticsearch-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

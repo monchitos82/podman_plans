@@ -2,11 +2,12 @@ resource "podman_container" "influxdb" {
   container_host = local.container_host
   name           = "influxdb"
   image          = "influxdb:2"
-  
+
   port_mappings = [
+    for key, value in var.influx_ports:
     {
-      container_port = var.influx_port
-      host_port      = var.influx_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -22,17 +23,12 @@ resource "podman_container" "influxdb" {
   }
 
   mounts = [
+    for mount in var.influx_mounts:
     {
-      target  = "/var/lib/influxdb2"
-      source  = "${var.volume_base_path}/influx-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/etc/influxdb2"
-      source  = "${var.volume_base_path}/influx-config/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

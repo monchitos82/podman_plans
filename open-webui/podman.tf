@@ -10,9 +10,10 @@ resource "podman_container" "open-webui" {
   ] : []
 
   port_mappings = [
+    for key, value in var.openwebui_ports:
     {
-      container_port = var.openwebui_port
-      host_port      = var.openwebui_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -29,20 +30,20 @@ resource "podman_container" "open-webui" {
     RAG_TOP_K                       = var.rag_top_k
     CHUNK_SIZE                      = var.chunk_size
     CHUNK_OVERLAP                   = var.chunk_overlap
-    PORT                            = var.openwebui_port
-    ENABLE_OTEL                     = true
-    ENABLE_OTEL_TRACES              = true
-    ENABLE_OTEL_LOGS                = true
-    OTEL_EXPORTER_OTLP_ENDPOINT     = "http://host.containers.internal:4317"
-    OTEL_EXPORTER_OTLP_INSECURE     = true
-}
+    ENABLE_OTEL                     = var.enable_otel
+    ENABLE_OTEL_TRACES              = var.otel_traces
+    ENABLE_OTEL_LOGS                = var.otel_logs
+    OTEL_EXPORTER_OTLP_ENDPOINT     = var.otel_endpoint
+    OTEL_EXPORTER_OTLP_INSECURE     = var.otel_insecure
+  }
 
   mounts = [
+    for mount in var.openwebui_mounts:
     {
-      target  = "/app/backend/data"
-      source  = "${var.volume_base_path}/openwebui-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

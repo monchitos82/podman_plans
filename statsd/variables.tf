@@ -5,10 +5,10 @@ variable "volume_base_path" {
 }
 
 variable "statsd_ports" {
-  description = "Ports to expose for statsd"
+  description = "Ports to expose (host, container, protocol)"
   type = list(object({
-    container_port = number
     host_port      = number
+    container_port = number
     protocol       = optional(string, "tcp")
   }))
   default = [

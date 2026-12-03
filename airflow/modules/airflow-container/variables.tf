@@ -1,3 +1,9 @@
+variable "volume_base_path" {
+  description = "Base path for container volumes"
+  type        = string
+  default     = "/home/mon/.local/share/containers/storage/volumes"
+}
+
 variable "name" {
   description = "Airflow container name"
   type        = string
@@ -169,8 +175,20 @@ variable "airflow_traces_otel_port" {
   default     = 4317
 }
 
-variable "volume_base_path" {
-  description = "Base path for container volumes"
-  type        = string
-  default     = "/home/mon/.local/share/containers/storage/volumes"
+variable "airflow_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/var/www/html/airflow-data", volume = "airflow-data", options = ["z", "U"] },
+    { target = "/opt/airflow", volume = "airflow-data", options = ["z", "U"] },
+    { target = "/opt/airflow/config", volume = "airflow-config", options = ["z", "U"] },
+    { target = "/opt/airflow/dags", volume = "airflow-dags", options = ["z", "U"] },
+    { target = "/opt/airflow/logs", volume = "airflow-logs", options = ["z", "U"] },
+    { target = "/opt/airflow/plugins", volume = "airflow-plugins", options = ["z", "U"] },
+
+  ]
 }

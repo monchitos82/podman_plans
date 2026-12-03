@@ -5,10 +5,22 @@ variable "volume_base_path" {
 }
 
 variable "prometheus_ports" {
-  description = "Ports to expose for prometheus"
+  description = "Ports to expose (host:container)"
   type        = map
   default     = {
     "9090" = "9090"
   }
 }
 
+variable "prometheus_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/prometheus", volume = "prometheus-data", options = ["z", "U"] },
+    { target = "/etc/prometheus", volume = "prometheus-config", options = ["z", "U"] }
+  ]
+}

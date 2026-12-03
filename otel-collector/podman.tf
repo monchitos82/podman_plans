@@ -4,8 +4,11 @@ resource "podman_container" "otel_collector" {
   image          = var.otel_image
 
   port_mappings = [
-    for port in var.otel_ports:
-      { container_port = port,  host_port = port }
+    for key, value in var.otel_ports:
+    {
+      host_port = tonumber(key),
+      container_port = tonumber(value)
+    }
   ]
 
   mounts = [

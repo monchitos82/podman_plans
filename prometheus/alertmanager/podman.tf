@@ -2,10 +2,13 @@ resource "podman_container" "alertmanager" {
   container_host = local.container_host
   name           = "alertmanager"
   image          = "prom/alertmanager:latest"
-  
+
   port_mappings = [
     for key, value in var.alertmanager_ports:
-    { container_port = key,  host_port = value }
+    {
+      host_port = tonumber(key),
+      container_port = tonumber(value)
+    }
   ]
 
   env = {
@@ -13,16 +16,11 @@ resource "podman_container" "alertmanager" {
   }
 
   mounts = [
+    for mount in var.alertmanager_mounts:
     {
-      target      = "/alertmanager"
-      source      = "${var.volume_base_path}/alertmanager-data/_data"
-      options     = ["z", "U"]
-      type        = "bind"
-    },
-    {
-      target      = "/etc/alertmanager"
-      source      = "${var.volume_base_path}/alertmanager-config/_data"
-      options     = ["z", "U"]
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
       type        = "bind"
     }
   ]

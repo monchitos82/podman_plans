@@ -11,7 +11,22 @@ variable "otel_image" {
 }
 
 variable "otel_ports" {
-  description = "List of ports to map in the container"
-  type = list
-  default = [4317, 4318]
+  description = "Ports to expose (host:container)"
+  type        = map
+  default     = {
+    "4317" = "4317",
+    "4318" = "4318"
+  }
+}
+
+variable "otel_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/etc", volume = "otel-config", options = ["z", "U"] }
+  ]
 }

@@ -2,11 +2,12 @@ resource "podman_container" "postgresql" {
   container_host = local.container_host
   name           = "postgresql"
   image          = "postgres:latest"
-  
+
   port_mappings = [
+    for key, value in var.postgresql_ports:
     {
-      container_port = var.postgresql_port
-      host_port      = var.postgresql_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -14,17 +15,18 @@ resource "podman_container" "postgresql" {
     POSTGRES_DB   = var.postgresql_db
     POSTGRES_USER = var.postgresql_user
   }
-    
+
   secret_env = {
     POSTGRES_PASSWORD = "postgres_password"
   }
 
   mounts = [
+    for mount in var.postgresql_mounts:
     {
-      target  = "/var/lib/postgresql"
-      source  = "${var.volume_base_path}/postgresql-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

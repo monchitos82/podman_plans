@@ -2,11 +2,12 @@ resource "podman_container" "victoriametrics" {
   container_host = local.container_host
   name           = "victoriametrics"
   image          = "victoriametrics/victoria-metrics:latest"
-  
+
   port_mappings = [
+    for key, value in var.victoriametrics_ports:
     {
-      container_port = var.victoriametrics_port
-      host_port      = var.victoriametrics_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -15,12 +16,13 @@ resource "podman_container" "victoriametrics" {
     VM_storageDataPath = "/storage"
   }
 
-  mounts = [
-    {
-      target  = "/storage"
-      source  = "${var.volume_base_path}/victoriametrics/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    }
-  ]
+mounts = [
+  for mount in var.victoriametrics_mounts:
+  {
+    target      = mount.target,
+    source      = "${var.volume_base_path}/${mount.volume}/_data",
+    options     = mount.options,
+    type        = "bind"
+  }
+]
 }

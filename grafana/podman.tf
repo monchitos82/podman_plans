@@ -2,11 +2,12 @@ resource "podman_container" "grafana" {
   container_host = local.container_host
   name           = "grafana"
   image          = "grafana/grafana:latest"
-  
+
   port_mappings = [
+  for key, value in var.grafana_ports:
     {
-      container_port = var.grafana_port
-      host_port      = var.grafana_port
+      container_port = tonumber(key),
+      host_port      = tonumber(value)
     }
   ]
 
@@ -24,14 +25,14 @@ resource "podman_container" "grafana" {
       GF_FEATURE_TOGGLES_ENABLE              = "jaegerEnableGrpcEndpoint"
     } : {},
     {
-      GF_ANALYTICS_ENABLED                     = false
-      GF_ANALYTICS_REPORTING_ENABLED           = false
-      GF_ANALYTICS_CHECK_FOR_UPDATES           = false
-      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES    = false
-      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED      = false
+      GF_ANALYTICS_ENABLED                     = var.use_telemetry
+      GF_ANALYTICS_REPORTING_ENABLED           = var.use_telemetry
+      GF_ANALYTICS_CHECK_FOR_UPDATES           = var.use_telemetry
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES    = var.use_telemetry
+      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED      = var.use_telemetry
       GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED = true
       GF_SECURITY_DISABLE_GRAVATAR             = true
-      GF_LOG_LEVEL                             = "warn"
+      GF_LOG_LEVEL                             = var.log_level
       GF_LOG_FILTERS                           = "search-manifest-watcher:error"
     }
   )
@@ -41,16 +42,11 @@ resource "podman_container" "grafana" {
   } : {}
 
   mounts = [
+    for mount in var.grafana_mounts:
     {
-      target      = "/var/lib/grafana"
-      source      = "${var.volume_base_path}/grafana-data/_data"
-      options     = ["z", "U"]
-      type        = "bind"
-    },
-    {
-      target      = "/usr/share/grafana/data"
-      source      = "${var.volume_base_path}/grafana-plugins/_data"
-      options     = ["z", "U"]
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
       type        = "bind"
     }
   ]

@@ -4,17 +4,20 @@ resource "podman_container" "redis-insight" {
   image          = "docker.io/redis/redisinsight:latest"
 
   port_mappings = [
+    for key, value in var.redis-insight_ports:
     {
-      container_port = var.redis-insight_port
-      host_port      = var.redis-insight_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
+
   mounts = [
+    for mount in var.redis-insight_mounts:
     {
-      target  = "/data"
-      source  = "${var.volume_base_path}/redis-insight-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

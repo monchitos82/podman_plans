@@ -4,9 +4,10 @@ resource "podman_container" "qdrant" {
   image          = "qdrant:latest"
 
   port_mappings = [
+    for key, value in var.qdrant_ports:
     {
-      container_port = var.qdrant_port
-      host_port      = var.qdrant_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -15,10 +16,11 @@ resource "podman_container" "qdrant" {
   }
 
   mounts = [
+    for mount in var.qdrant_mounts:
     {
-      target      = "/qdrant/storage"
-      source      = "${var.volume_base_path}/qdrant-data/_data"
-      options     = ["z", "U"]
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
       type        = "bind"
     }
   ]

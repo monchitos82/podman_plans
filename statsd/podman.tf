@@ -4,12 +4,11 @@ resource "podman_container" "statsd" {
   image          = "prom/statsd-exporter"
 
   port_mappings = [
-      for port in var.statsd_ports : {
-        container_port = port.container_port
-        host_port      = port.host_port
-        protocol       = port.protocol
-      }
-    ]
-
-  mounts = []
+    for port in var.statsd_ports:
+    {
+      host_port      = port.host_port,
+      container_port = port.container_port,
+      protocol       = port.protocol
+    }
+  ]
 }

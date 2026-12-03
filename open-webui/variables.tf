@@ -1,13 +1,15 @@
-variable "openwebui_port" {
-  description = "Port to expose openwebui"
-  type        = number
-  default     = 10810
-}
-
 variable "volume_base_path" {
   description = "Base path for container volumes"
   type        = string
   default     = "/home/mon/.local/share/containers/storage/volumes"
+}
+
+variable "openwebui_ports" {
+  description = "Ports to expose (host:container)"
+  type        = map
+  default     = {
+    "10810" = "10810"
+  }
 }
 
 variable "ollama_base_url" {
@@ -85,4 +87,46 @@ variable "openwebui_use_gpu" {
   description = "Use host GPUs"
   type        = bool
   default     = false
+}
+
+variable "enable_otel" {
+  description = "Emit data to OTEL"
+  type        = bool
+  default     = false
+}
+
+variable "otel_traces" {
+  description = "Emit traces to OTEL"
+  type        = bool
+  default     = false
+}
+
+variable "otel_logs" {
+  description = "Emit logs to OTEL"
+  type        = bool
+  default     = false
+}
+
+variable "otel_insecure" {
+  description = "Emit unencrypted data to OTEL"
+  type        = bool
+  default     = false
+}
+
+variable "otel_endpoint" {
+  description = "OTEL default endpoint"
+  type        = string
+  default     = "http://host.containers.internal:4317"
+}
+
+variable "openwebui_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/app/backend/data", volume = "openwebui-data", options = ["z", "U"] }
+  ]
 }

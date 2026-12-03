@@ -1,9 +1,3 @@
-variable "grafana_port" {
-  description = "Port to expose Grafana"
-  type        = number
-  default     = 3000
-}
-
 variable "volume_base_path" {
   description = "Base path for container volumes"
   type        = string
@@ -74,4 +68,37 @@ variable "no_zipkin_spans" {
   description = "Disable shared zipkin spans"
   type        = bool
   default     = false
+}
+
+variable "use_telemetry" {
+  description = "Enable reports and check for plugins online"
+  type        = bool
+  default     = false
+}
+
+variable "log_level" {
+  description = "Default logging level"
+  type        = string
+  default     = "info"
+}
+
+variable "grafana_ports" {
+  description = "Ports to expose (host:container)"
+  type        = map
+  default     = {
+    "3000" = "3000"
+  }
+}
+
+variable "grafana_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/var/lib/grafana", volume = "grafana-data", options = ["z", "U"] },
+    { target = "/usr/share/grafana/data", volume = "grafana-plugins", options = ["z", "U"] }
+  ]
 }

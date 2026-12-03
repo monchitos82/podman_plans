@@ -1,9 +1,3 @@
-variable "elastic_ports" {
-  description = "Port to expose Elasticsearch"
-  type        = list
-  default     = [9200]
-}
-
 variable "volume_base_path" {
   description = "Base path for container volumes"
   type        = string
@@ -37,5 +31,26 @@ variable "discovery" {
 variable "memory_config" {
   description = "Memory config for the container"
   type        = string
-  default     = null 
+  default     = null
+}
+
+variable "elasticsearch_ports" {
+  description = "Ports to expose (host:container)"
+  type        = map
+  default     = {
+    "9200" = "9200",
+    "9300" = "9300"
+  }
+}
+
+variable "elasticsearch_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/usr/share/elasticsearch/data", volume = "elasticsearch-data", options = ["z", "U"] }
+  ]
 }

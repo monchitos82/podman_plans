@@ -16,8 +16,22 @@ variable "postgresql_db" {
   default     = "postgresql"
 }
 
-variable "postgresql_port" {
-  description = "Default postgres port"
-  type        = number
-  default     = 5432
+variable "postgresql_ports" {
+  description = "Ports to expose (host:container)"
+  type        = map
+  default     = {
+    "5432" = "5432"
+  }
+}
+
+variable "postgresql_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/var/lib/postgresql", volume = "postgresql-data", options = ["z", "U"] }
+  ]
 }

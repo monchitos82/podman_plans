@@ -42,41 +42,12 @@ resource "podman_container" "airflow" {
   }
 
   mounts = [
-      {
-      target  = "/var/www/html/airflow-data"
-      source  = "${var.volume_base_path}/airflow-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
+    for mount in var.airflow_mounts:
     {
-      target  = "/opt/airflow"
-      source  = "${var.volume_base_path}/airflow-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/opt/airflow/config"
-      source  = "${var.volume_base_path}/airflow-config/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/opt/airflow/dags"
-      source  = "${var.volume_base_path}/airflow-dags/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/opt/airflow/logs"
-      source  = "${var.volume_base_path}/airflow-logs/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/opt/airflow/plugins"
-      source  = "${var.volume_base_path}/airflow-plugins/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }
