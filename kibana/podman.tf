@@ -4,10 +4,10 @@ resource "podman_container" "kibana" {
   image          = "docker.elastic.co/kibana/kibana:9.5.5"
 
   port_mappings = [
-    for port in var.kibana_ports:
+    for key, value in var.kibana_ports:
     {
-      container_port = port
-      host_port      = port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -30,11 +30,12 @@ resource "podman_container" "kibana" {
   }
 
   mounts = [
+    for mount in var.kibana_mounts:
     {
-      target  = "/usr/share/kibana/data"
-      source  = "${var.volume_base_path}/kibana-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

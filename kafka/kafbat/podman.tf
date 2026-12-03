@@ -4,12 +4,12 @@ resource "podman_container" "kafbat" {
   image          = "ghcr.io/kafbat/kafka-ui"
 
   port_mappings = [
+    for key, value in var.kafbat_ports:
     {
-      container_port = var.kafbat_container_port
-      host_port      = var.kafbat_host_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
-
 
   env = {
       KAFKA_CLUSTERS_0_NAME                                 = "kafka_cluster"
@@ -20,5 +20,4 @@ resource "podman_container" "kafbat" {
       DYNAMIC_CONFIG_ENABLED                                = true
   }
 
-  mounts = []
 }

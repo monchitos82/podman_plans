@@ -2,12 +2,14 @@ resource "podman_container" "jaeger" {
   container_host = local.container_host
   name           = "jaeger"
   image          = "jaegertracing/jaeger:latest"
-  
+
   port_mappings = [
     for key, value in var.jaeger_ports:
-    { container_port = key,  host_port = value }
+    {
+      host_port = tonumber(key),
+      container_port = tonumber(value)
+    }
   ]
-
 
   env = {
     ES_SERVER_URLS    = "http://${var.elasticsearch_host}:${var.elasticsearch_port}"
@@ -16,10 +18,11 @@ resource "podman_container" "jaeger" {
   }
 
   mounts = [
+    for mount in var.jaeger_mounts:
     {
-      target      = "/tmp"
-      source      = "${var.volume_base_path}/jaeger-tmp/_data"
-      options     = ["z", "U"]
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
       type        = "bind"
     }
   ]

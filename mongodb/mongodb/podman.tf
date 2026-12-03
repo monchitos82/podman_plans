@@ -4,25 +4,20 @@ resource "podman_container" "mongodb" {
   image          = "mongo:latest"
 
   port_mappings = [
+    for key, value in var.mongodb_ports:
     {
-      container_port = var.mongodb_container_port
-      host_port      = var.mongodb_host_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
-
   mounts = [
+    for mount in var.mongodb_mounts:
     {
-      target  = "/data/db"
-      source  = "${var.volume_base_path}/mongodb-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/data/configdb"
-      source  = "${var.volume_base_path}/mongodb-config/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    } 
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
+    }
   ]
 }

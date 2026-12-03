@@ -2,25 +2,22 @@ resource "podman_container" "jenkins" {
   container_host = local.container_host
   name           = "jenkins"
   image          = "jenkins/jenkins:latest"
-  
+
   port_mappings = [
-    for port in var.jenkins_ports:
+    for key, value in var.jenkins_ports:
     {
-      container_port = port
-      host_port      = port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
-  env = {
-    JENKINS_OPTS = "--httpPort=${var.default_jenkins_port}"
-  }
-
   mounts = [
+    for mount in var.jenkins_mounts:
     {
-      target  = "/var/jenkins_home"
-      source  = "${var.volume_base_path}/jenkins-data/_data"
-      type    = "bind"
-      options = ["z", "U"]
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

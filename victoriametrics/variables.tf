@@ -8,7 +8,8 @@ variable "victoriametrics_ports" {
   description = "Ports to expose (host:container)"
   type        = map
   default     = {
-    "8429" = "8429"
+    "8429" = "8429",
+    "8428" = "8428"
   }
 }
 

@@ -5,9 +5,22 @@ variable "volume_base_path" {
 }
 
 variable "nginx_ports" {
-  description = "Ports to expose for nginx"
+  description = "Ports to expose (host:container)"
   type        = map
   default     = {
-    "2080" = "2080"
+    "2080" = "80",
+    "2043" = "443"
   }
+}
+
+variable "nginx_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/usr/share/nginx/html/", volume = "blog-data", options = ["z", "ro"] }
+  ]
 }

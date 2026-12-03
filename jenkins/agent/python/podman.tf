@@ -16,30 +16,13 @@ resource "podman_container" "jenkins-agent-python" {
   ]
 
   mounts = [
+    for mount in var.jenkins_mounts:
     {
-      target  = "/home/jenkins/"
-      source  = "${var.volume_base_path}/jenkins-agent-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/home/jenkins/agent"
-      source  = "${var.volume_base_path}/jenkins-agent-agent/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/home/jenkins/.jenkins"
-      source  = "${var.volume_base_path}/jenkins-agent-jenkins/_data"
-      options = ["z", "U"]
-      type    = "bind"
-    },
-    {
-      target  = "/opt/deploy/"
-      source  = "${var.volume_base_path}/blog-data/_data"
-      options = ["z", "rw"]
-      type    = "bind"
-    }  
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
+    }
   ]
 }
 

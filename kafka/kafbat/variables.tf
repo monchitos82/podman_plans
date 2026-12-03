@@ -4,12 +4,10 @@ variable "volume_base_path" {
   default     = "/home/mon/.local/share/containers/storage/volumes"
 }
 
-variable "kafbat_container_port" {
-  type    = number
-  default = 8080
-}
-
-variable "kafbat_host_port" {
-  type    = number
-  default = 28088
+variable "kafbat_ports" {
+  description = "Ports to expose (host:container)"
+  type        = map
+  default     = {
+    "28088" = "8080"
+  }
 }

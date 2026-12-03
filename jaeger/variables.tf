@@ -5,7 +5,7 @@ variable "volume_base_path" {
 }
 
 variable "jaeger_ports" {
-  description = "Ports to expose for jaeger"
+  description = "Ports to expose (host:container)"
   type        = map
   default     = {
     "16686" = "16686"
@@ -32,3 +32,14 @@ variable "elasticsearch_tags_as_fields" {
   default = true
 }
 
+variable "jaeger_mounts" {
+  description = "Volumes to mount (target, source, options"
+  type = list(object({
+    target  = string
+    volume  = string
+    options = list(string)
+  }))
+  default = [
+    { target = "/tmp", volume = "jaeger-tmp", options = ["z", "U"] }
+  ]
+}

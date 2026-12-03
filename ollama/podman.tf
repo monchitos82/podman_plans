@@ -10,9 +10,10 @@ resource "podman_container" "ollama" {
   ] : []
 
   port_mappings = [
+    for key, value in var.ollama_ports:
     {
-      container_port = var.ollama_port
-      host_port      = var.ollama_port
+      host_port = tonumber(key),
+      container_port = tonumber(value)
     }
   ]
 
@@ -24,15 +25,15 @@ resource "podman_container" "ollama" {
     OLLAMA_NUM_PARALLEL    = var.ollama_num_parallel
     OLLAMA_CONTEXT_LENGTH  = var.ollama_context_length
     OLLAMA_IGPU_ENABLE     = var.ollama_igpu_enable
-}
-
+  }
 
   mounts = [
+    for mount in var.ollama_mounts:
     {
-      target  = "/root/.ollama"
-      source  = "${var.volume_base_path}/ollama-data/_data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }

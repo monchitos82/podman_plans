@@ -2,10 +2,13 @@ resource "podman_container" "mongoexpress" {
   container_host = local.container_host
   name           = "mongoexpress"
   image          = "mongo-express"
-  
+
   port_mappings = [
     for key, value in var.mongoexpress_ports:
-    { container_port = key,  host_port = value }
+    {
+      host_port = tonumber(key),
+      container_port = tonumber(value)
+    }
   ]
 
   env = {
@@ -13,11 +16,12 @@ resource "podman_container" "mongoexpress" {
   }
 
   mounts = [
+    for mount in var.mongoexpress_mounts:
     {
-      target  = "/var/lib/mongoexpress"
-      source  = "${var.volume_base_path}/mongoexpress-data"
-      options = ["z", "U"]
-      type    = "bind"
+      target      = mount.target,
+      source      = "${var.volume_base_path}/${mount.volume}/_data",
+      options     = mount.options,
+      type        = "bind"
     }
   ]
 }
