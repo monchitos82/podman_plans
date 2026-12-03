@@ -1,5 +1,11 @@
-variable "mongodb_port" {
-  description = "Port to expose MariaDB"
+variable "mongodb_container_port" {
+  description = "Port to expose MongoDB"
+  type        = number
+  default     = 27017
+}
+
+variable "mongodb_host_port" {
+  description = "Port to forward into MongoDB"
   type        = number
   default     = 27017
 }

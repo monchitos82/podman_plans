@@ -1,5 +1,5 @@
 variable "ollama_port" {
-  description = "Port to expose MariaDB"
+  description = "Port to expose Ollama"
   type        = number
   default     = 11434
 }
