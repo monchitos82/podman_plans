@@ -8,11 +8,11 @@ variable "trino_ports" {
   description = "Ports to expose (host:container)"
   type        = map
   default     = {
-    "10886" = "10886"
+    "10886" = "8080"
   }
 }
 
-variable "qdrant_mounts" {
+variable "trino_mounts" {
   description = "Volumes to mount (target, source, options"
   type = list(object({
     target  = string
@@ -20,6 +20,7 @@ variable "qdrant_mounts" {
     options = list(string)
   }))
   default = [
-    { target = "/etc/trino", volume = "trino-config", options = ["z", "U"] }
+    { target = "/etc/trino", volume = "trino-config", options = ["z", "U"] },
+    { target = "/etc/trino/catalog", volume = "trino-catalog", options = ["z", "U"] }
   ]
 }
