@@ -30,6 +30,11 @@ resource "podman_container" "open-webui" {
     CHUNK_SIZE                      = var.chunk_size
     CHUNK_OVERLAP                   = var.chunk_overlap
     PORT                            = var.openwebui_port
+    ENABLE_OTEL                     = true
+    ENABLE_OTEL_TRACES              = true
+    ENABLE_OTEL_LOGS                = true
+    OTEL_EXPORTER_OTLP_ENDPOINT     = "http://host.containers.internal:4317"
+    OTEL_EXPORTER_OTLP_INSECURE     = true
 }
 
   mounts = [
