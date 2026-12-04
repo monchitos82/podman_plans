@@ -12,6 +12,12 @@ variable "dbgate_ports" {
   }
 }
 
+variable "dbgate_log_level" {
+  description = "Logging level"
+  type        = string
+  default     = "warn"
+}
+
 variable "dbgate_mounts" {
   description = "Volumes to mount (target, source, options"
   type = list(object({
