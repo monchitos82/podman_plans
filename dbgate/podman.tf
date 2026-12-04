@@ -13,8 +13,6 @@ resource "podman_container" "dbgate" {
 
   env = {
       LOG_LEVEL         = var.dbgate_log_level
-      CONSOLE_LOG_LEVEL = var.dbgate_log_level
-      FILE_LOG_LEVEL    = var.dbgate_log_level
   }
 
   mounts = [
