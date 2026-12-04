@@ -12,7 +12,8 @@ resource "podman_container" "dbgate" {
   ]
 
   env = {
-      LOG_LEVEL         = var.dbgate_log_level
+      LOG_LEVEL        = var.dbgate_log_level
+      ONSOLE_LOG_LEVEL = "error"
   }
 
   mounts = [
