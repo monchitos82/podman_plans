@@ -35,15 +35,3 @@ variable "kafka_listener_url" {
   type        = string
   default     = "host.containers.internal:29092"
 }
-
-variable "prometheus_url" {
-  description = "Prometheus scraper URL"
-  type        = string
-  default     = "http://host.containers.internal:9090"
-}
-
-variable "emit_metrics" {
-  description = "Emit metrics to prometheus"
-  type        = bool
-  default     = true
-}
